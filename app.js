@@ -42,6 +42,7 @@ const TYPE_ICONS = {
   photo: '📸',
   video: '🎥',
   audio: '🎵',
+  spotify: '🎧',
   coupon: '🎟️',
   letter: '💌',
   trivia: '❓',
@@ -247,24 +248,48 @@ function getCountdownText(day) {
   return `Faltan ${hours}h ${mins}m (abre a las 12:00 AM)`;
 }
 
+const GIFT_ORDER = [14, 3, 21, 7, 1, 18, 9, 24, 5, 12, 16, 2, 20, 8, 23, 11, 4, 19, 13, 6, 22, 10, 15, 17];
+const GIFT_SIZES = ['wide', 'sm', 'tall', 'sm', 'lg', 'sm', 'wide', 'lg', 'sm', 'tall', 'sm', 'wide'];
+const GIFT_WRAPS = ['wrap-stripes', 'wrap-dots', 'wrap-plaid', 'wrap-solid'];
+
 function renderGrid() {
   elGrid.innerHTML = '';
   const { numberStyle, doorAnim } = state.config;
+  const order = currentMode === 'editor' ? Array.from({ length: 24 }, (_, i) => i + 1) : GIFT_ORDER;
 
-  for (let day = 1; day <= 24; day++) {
+  order.forEach((day, idx) => {
     const dayData = state.days[day];
     const unlocked = isDayUnlocked(day);
     const opened = state.openedDays.includes(day);
+    const sizeClass = currentMode === 'editor' ? '' : `door-size-${GIFT_SIZES[idx % GIFT_SIZES.length]}`;
+    const wrapClass = currentMode === 'editor' ? '' : GIFT_WRAPS[day % GIFT_WRAPS.length];
 
     const wrapper = document.createElement('div');
-    wrapper.className = `door-wrapper num-${numberStyle} anim-${doorAnim}`;
+    wrapper.className = `door-wrapper num-${numberStyle} anim-${doorAnim} ${sizeClass} ${wrapClass}`;
 
     const card = document.createElement('div');
     card.className = 'door-card';
 
+    if (currentMode !== 'editor') {
+      const rv = document.createElement('div');
+      rv.className = 'gift-ribbon-v';
+      card.appendChild(rv);
+      if (day % 2 === 0) {
+        const rh = document.createElement('div');
+        rh.className = 'gift-ribbon-h';
+        card.appendChild(rh);
+      }
+      const bow = document.createElement('span');
+      bow.className = 'gift-bow';
+      bow.textContent = '🎀';
+      card.appendChild(bow);
+    }
+
     const numEl = document.createElement('div');
     numEl.className = 'door-number';
     numEl.textContent = day;
+    numEl.style.position = 'relative';
+    numEl.style.zIndex = '2';
     card.appendChild(numEl);
 
     if (currentMode === 'editor') {
@@ -301,7 +326,7 @@ function renderGrid() {
     wrapper.appendChild(card);
     wrapper.addEventListener('click', () => handleDoorClick(day, wrapper));
     elGrid.appendChild(wrapper);
-  }
+  });
 }
 
 function handleDoorClick(day, wrapper) {
@@ -346,6 +371,7 @@ function bindModalControls() {
 function toggleEditorFields() {
   const type = document.getElementById('edit-type').value;
   document.getElementById('edit-media-group').classList.toggle('hidden', !['photo', 'video', 'audio'].includes(type));
+  document.getElementById('edit-spotify-group').classList.toggle('hidden', type !== 'spotify');
   document.getElementById('edit-coupon-group').classList.toggle('hidden', type !== 'coupon');
   document.getElementById('edit-trivia-group').classList.toggle('hidden', type !== 'trivia');
   document.getElementById('edit-scratch-group').classList.toggle('hidden', type !== 'scratch');
@@ -386,6 +412,7 @@ function openDayEditor(day) {
   document.getElementById('edit-title').value = data.title || '';
   document.getElementById('edit-message').value = data.message || '';
   document.getElementById('edit-media-url').value = data.mediaUrl || '';
+  document.getElementById('edit-spotify-url').value = data.spotifyUrl || '';
   document.getElementById('edit-file-input').value = '';
   document.getElementById('edit-coupon-text').value = data.couponText || '';
   document.getElementById('edit-coupon-emoji').value = data.couponEmoji || '🎟️';
@@ -414,6 +441,7 @@ function saveDayEditor() {
     message: document.getElementById('edit-message').value.trim(),
     mediaUrl: document.getElementById('edit-media-url').value.trim(),
     mediaData: tempMediaData,
+    spotifyUrl: document.getElementById('edit-spotify-url').value.trim(),
     couponText: document.getElementById('edit-coupon-text').value.trim(),
     couponEmoji: document.getElementById('edit-coupon-emoji').value.trim() || '🎟️',
     triviaQ: document.getElementById('edit-trivia-q').value.trim(),
@@ -462,6 +490,19 @@ function openRevealModal(day) {
     content.innerHTML = `<video src="${src}" controls autoplay></video>`;
   } else if (data.type === 'audio' && src) {
     content.innerHTML = `<audio src="${src}" controls autoplay></audio>`;
+  } else if (data.type === 'spotify' && data.spotifyUrl) {
+    const rawUrl = data.spotifyUrl.trim();
+    const embedUrl = rawUrl.includes('open.spotify.com/')
+      ? rawUrl.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0]
+      : '';
+    content.innerHTML = `
+      <div class="spotify-box">
+        ${embedUrl ? `<iframe class="spotify-embed" src="${embedUrl}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ''}
+        <a href="${rawUrl}" target="_blank" rel="noopener noreferrer" class="btn-spotify">
+          🎧 Escuchar en Spotify
+        </a>
+      </div>
+    `;
   } else if (data.type === 'coupon') {
     const isRedeemed = state.redeemedCoupons.includes(day);
     content.innerHTML = `

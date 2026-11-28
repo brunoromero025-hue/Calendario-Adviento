@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento — Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header id="editor-topbar" class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-icon">🎄</span>
+      <div>
+        <h1>Calendario de Adviento</h1>
+        <p class="brand-sub">Crea &amp; personaliza tu regalo de diciembre</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="mode-switch">
+        <button id="btn-mode-editor" class="btn-tab active" type="button">✏️ Editor</button>
+        <button id="btn-mode-preview" class="btn-tab" type="button">👀 Vista Previa (Novia)</button>
+      </div>
+      <button id="btn-demo-fill" class="btn-secondary" type="button" title="Llenar con ejemplos lindos">✨ Ejemplos</button>
+      <button id="btn-export-html" class="btn-primary" type="button">🎁 Exportar para Enviar</button>
+    </div>
+  </header>
+
+  <div id="preview-bar" class="preview-bar hidden">
+    <div class="preview-bar-inner">
+      <span>🔍 <strong>Modo Vista Previa:</strong> Así lo verá ella.</span>
+      <label class="sim-control">Simular fecha: <input type="datetime-local" id="sim-date-input" /></label>
+      <label class="sim-control"><input type="checkbox" id="sim-unlock-all" /> Desbloquear todos (solo para probar)</label>
+      <button id="btn-back-editor" class="btn-secondary btn-sm" type="button">← Volver al Editor</button>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <aside id="customizer-panel" class="customizer-panel">
+      <div class="panel-header">
+        <h2>🎨 Personalización</h2>
+        <span class="badge">En vivo</span>
+      </div>
+
+      <div class="panel-section">
+        <h3>💌 Dedicatoria</h3>
+        <label class="field"><span>Título del Calendario</span><input type="text" id="cfg-title" placeholder="24 Días Contigo" /></label>
+        <label class="field"><span>Para (Nombre de tu novia)</span><input type="text" id="cfg-recipient" placeholder="Mi Amor" /></label>
+        <label class="field"><span>De (Tu nombre)</span><input type="text" id="cfg-sender" placeholder="Tu novio" /></label>
+        <label class="field"><span>Año de Diciembre</span><input type="number" id="cfg-year" min="2024" max="2035" /></label>
+      </div>
+
+      <div class="panel-section">
+        <h3>🎨 Paleta de Colores</h3>
+        <div class="palette-grid" id="palette-presets">
+          <button type="button" class="palette-chip" data-palette="classic" title="Navidad Clásica"><span style="background:#7f1d1d"></span><span style="background:#14532d"></span><span style="background:#fbbf24"></span></button>
+          <button type="button" class="palette-chip" data-palette="romantic" title="Rosa Romántico"><span style="background:#831843"></span><span style="background:#be185d"></span><span style="background:#fbcfe8"></span></button>
+          <button type="button" class="palette-chip" data-palette="starry" title="Noche Estrellada"><span style="background:#0f172a"></span><span style="background:#1e293b"></span><span style="background:#38bdf8"></span></button>
+          <button type="button" class="palette-chip" data-palette="cozy" title="Dorado Acogedor"><span style="background:#292524"></span><span style="background:#78350f"></span><span style="background:#f59e0b"></span></button>
+          <button type="button" class="palette-chip" data-palette="winter" title="Bosque Invernal"><span style="background:#064e3b"></span><span style="background:#0f766e"></span><span style="background:#a7f3d0"></span></button>
+        </div>
+        <div class="color-pickers">
+          <label><span>Fondo</span><input type="color" id="cfg-color-bg" /></label>
+          <label><span>Puertas</span><input type="color" id="cfg-color-door" /></label>
+          <label><span>Acento</span><input type="color" id="cfg-color-accent" /></label>
+          <label><span>Texto</span><input type="color" id="cfg-color-text" /></label>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>✍️ Estilo de Letras</h3>
+        <select id="cfg-font" class="select-input">
+          <option value="playfair">Clásica Romántica (Playfair Display)</option>
+          <option value="dancing">Manuscrita (Dancing Script)</option>
+          <option value="poppins">Moderna Limpia (Poppins)</option>
+          <option value="quicksand">Dulce &amp; Redondeada (Quicksand)</option>
+          <option value="cormorant">Editorial Elegante (Cormorant)</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <h3>🔢 Estilo de Números</h3>
+        <select id="cfg-number-style" class="select-input">
+          <option value="classic">Clásico Elegante</option>
+          <option value="gold">Dorado Brillante</option>
+          <option value="badge">Sello / Etiqueta Circular</option>
+          <option value="minimal">Minimalista</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <h3>❄️ Fondo Animado</h3>
+        <select id="cfg-bg-effect" class="select-input">
+          <option value="snow">Nieve Cayendo ❄️</option>
+          <option value="stars">Estrellas Titilantes ✨</option>
+          <option value="hearts">Corazones Flotantes 💕</option>
+          <option value="none">Sin Animación</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <h3>🚪 Animación al Abrir Puerta</h3>
+        <select id="cfg-door-anim" class="select-input">
+          <option value="swing">Puerta 3D (Abre hacia un lado)</option>
+          <option value="flip">Giro 3D (Flip)</option>
+          <option value="zoom">Zoom Mágico</option>
+          <option value="envelope">Sobre / Regalo</option>
+        </select>
+      </div>
+
+      <div class="panel-section">
+        <h3>🖼️ Estilo al Ver la Sorpresa</h3>
+        <select id="cfg-modal-style" class="select-input">
+          <option value="glass">Cristal Moderno (Glassmorphism)</option>
+          <option value="polaroid">Polaroid Vintage 📸</option>
+          <option value="parchment">Carta de Amor (Pergamino) 📜</option>
+          <option value="festive">Tarjeta Festiva 🎄</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="calendar-stage">
+      <div class="calendar-hero">
+        <div class="hero-pill" id="hero-date-pill">Diciembre 2026</div>
+        <h2 id="hero-title" class="hero-title">24 Días Contigo</h2>
+        <p id="hero-subtitle" class="hero-subtitle">Para <span id="hero-recipient">Mi Amor</span>, con todo mi cariño de <span id="hero-sender">Tu novio</span> ❤️</p>
+        <p id="editor-hint" class="editor-hint">Haz clic en cualquier día para agregar fotos, videos, audios, canciones de Spotify, cupones o sorpresas.</p>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+  </main>
+
+  <div id="day-editor-modal" class="modal-overlay hidden">
+    <div class="modal-card editor-modal">
+      <div class="modal-header">
+        <h3>Editar Día <span id="edit-day-num">1</span> de Diciembre</h3>
+        <button type="button" class="btn-close" id="close-editor-modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Tipo de Sorpresa</span>
+          <select id="edit-type" class="select-input">
+            <option value="photo">📸 Foto + Mensaje</option>
+            <option value="video">🎥 Video</option>
+            <option value="audio">🎵 Audio / Nota de Voz</option>
+            <option value="spotify">🎧 Canción de Spotify</option>
+            <option value="coupon">🎟️ Cupón de Amor (Canjeable)</option>
+            <option value="letter">💌 Carta Secreta</option>
+            <option value="trivia">❓ Mini Trivia / Pregunta</option>
+            <option value="scratch">🎁 Raspa y Gana</option>
+          </select>
+        </label>
+
+        <label class="field"><span>Título de la Sorpresa</span><input type="text" id="edit-title" placeholder="Ej. Nuestro primer viaje..." /></label>
+        <label class="field"><span>Mensaje / Dedicatoria</span><textarea id="edit-message" rows="3" placeholder="Escribe algo lindo para ella..."></textarea></label>
+
+        <div id="edit-media-group" class="field-group hidden">
+          <label class="field"><span>Subir archivo desde tu dispositivo</span><input type="file" id="edit-file-input" class="file-input" /><small class="hint">Tip: Para archivos pesados (videos largos), es mejor pegar un enlace.</small></label>
+          <label class="field"><span>O pegar enlace (URL de imagen, video o audio)</span><input type="url" id="edit-media-url" placeholder="https://..." /></label>
+          <div id="edit-media-preview" class="media-preview hidden"></div>
+        </div>
+
+        <div id="edit-spotify-group" class="field-group hidden">
+          <label class="field">
+            <span>Enlace de la canción en Spotify</span>
+            <input type="url" id="edit-spotify-url" placeholder="https://open.spotify.com/track/..." />
+            <small class="hint">Copia el link desde Spotify → Compartir → Copiar enlace de la canción.</small>
+          </label>
+        </div>
+
+        <div id="edit-coupon-group" class="field-group hidden">
+          <label class="field"><span>Texto del Cupón</span><input type="text" id="edit-coupon-text" placeholder="Vale por..." /></label>
+          <label class="field"><span>Emoji del Cupón</span><input type="text" id="edit-coupon-emoji" placeholder="🍷" maxlength="4" /></label>
+        </div>
+
+        <div id="edit-trivia-group" class="field-group hidden">
+          <label class="field"><span>Pregunta para ella</span><input type="text" id="edit-trivia-q" placeholder="¿Dónde fue nuestro primer beso?" /></label>
+          <label class="field"><span>Respuesta correcta</span><input type="text" id="edit-trivia-a1" placeholder="Opción correcta" /></label>
+          <label class="field"><span>Opción incorrecta 1</span><input type="text" id="edit-trivia-a2" placeholder="Opción 2" /></label>
+          <label class="field"><span>Opción incorrecta 2</span><input type="text" id="edit-trivia-a3" placeholder="Opción 3" /></label>
+        </div>
+
+        <div id="edit-scratch-group" class="field-group hidden">
+          <label class="field"><span>Premio oculto al raspar</span><input type="text" id="edit-scratch-prize" placeholder="¡Un abrazo gigante y un chocolate!" /></label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-danger-outline" id="btn-clear-day">Limpiar Día</button>
+        <button type="button" class="btn-primary" id="btn-save-day">Guardar Día</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reveal-modal" class="modal-overlay hidden">
+    <div id="reveal-card" class="reveal-card style-glass">
+      <button type="button" class="btn-close reveal-close" id="close-reveal-modal">✕</button>
+      <div class="reveal-day-badge">Día <span id="reveal-day-num">1</span></div>
+      <h3 id="reveal-title" class="reveal-title">Título</h3>
+      <div id="reveal-content" class="reveal-content"></div>
+      <p id="reveal-message" class="reveal-message"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -374,16 +374,98 @@ body {
 /* Calendar Grid */
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  grid-auto-rows: 125px;
+  grid-auto-flow: dense;
+  gap: 16px;
   perspective: 1200px;
 }
 
 .door-wrapper {
   position: relative;
-  aspect-ratio: 1 / 1.08;
   perspective: 1000px;
   cursor: pointer;
+}
+
+.door-size-wide {
+  grid-column: span 2;
+}
+
+.door-size-tall {
+  grid-row: span 2;
+}
+
+.door-size-lg {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (max-width: 520px) {
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 130px;
+  }
+  .door-size-lg {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+/* Gift Wrap Patterns */
+.wrap-stripes .door-card {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.wrap-dots .door-card {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.wrap-plaid .door-card {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Gift Ribbons */
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: var(--accent-color);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  transform: translateY(-50%);
+  background: var(--accent-color);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gift-bow {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 1.05rem;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
 .door-card {
@@ -725,6 +807,45 @@ body {
 .btn-redeem.redeemed {
   background: #22c55e;
   cursor: default;
+}
+
+/* Spotify Card */
+.spotify-box {
+  background: rgba(29, 185, 84, 0.12);
+  border: 1px solid rgba(29, 185, 84, 0.4);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.spotify-embed {
+  width: 100%;
+  height: 152px;
+  border: none;
+  border-radius: 12px;
+}
+
+.btn-spotify {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1db954;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.btn-spotify:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
 }
 
 /* Trivia */
