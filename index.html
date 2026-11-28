@@ -774,10 +774,32 @@ body {
 }
 
 .reveal-card.style-parchment {
-  background: linear-gradient(135deg, #fef3c7, #fde68a);
-  color: #451a03;
-  border: 2px solid #d97706;
+  background:
+    radial-gradient(circle at top left, rgba(139, 90, 43, 0.14), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(139, 90, 43, 0.18), transparent 45%),
+    linear-gradient(180deg, #f6e7cb 0%, #edd3a6 50%, #e4c28b 100%);
+  color: #3b220c;
+  border: 2px solid #b47b38;
+  border-top: 14px solid #8c5828;
+  border-bottom: 14px solid #8c5828;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 35px rgba(120, 68, 20, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.6);
   font-family: 'Cormorant Garamond', serif;
+  transform-origin: top center;
+  animation: unrollScroll 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes unrollScroll {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.12) translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
 }
 
 .reveal-card.style-festive {
@@ -1847,6 +1869,7 @@ function initBackgroundEffect() {
   window.addEventListener('resize', resize);
   resize();
 
+  const MIX_EMOJIS = ['💕', '❄️', '✨', '🦥', '💖', '💕'];
   for (let i = 0; i < 60; i++) {
     particles.push({
       x: Math.random() * canvas.width,
@@ -1854,6 +1877,7 @@ function initBackgroundEffect() {
       r: Math.random() * 3 + 1,
       speed: Math.random() * 1 + 0.3,
       alpha: Math.random() * 0.6 + 0.2,
+      emoji: MIX_EMOJIS[i % MIX_EMOJIS.length],
     });
   }
 
@@ -1878,8 +1902,8 @@ function initBackgroundEffect() {
           p.alpha += (Math.random() - 0.5) * 0.05;
           p.alpha = Math.max(0.1, Math.min(0.9, p.alpha));
         } else if (effect === 'hearts') {
-          ctx.font = `${p.r * 5}px sans-serif`;
-          ctx.fillText('💕', p.x, p.y);
+          ctx.font = `${Math.max(14, p.r * 5)}px sans-serif`;
+          ctx.fillText(p.emoji || '💕', p.x, p.y);
           p.y -= p.speed * 0.7;
           if (p.y < -20) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
         }

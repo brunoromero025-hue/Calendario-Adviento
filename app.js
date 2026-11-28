@@ -692,6 +692,7 @@ function initBackgroundEffect() {
   window.addEventListener('resize', resize);
   resize();
 
+  const MIX_EMOJIS = ['💕', '❄️', '✨', '🦥', '💖', '💕'];
   for (let i = 0; i < 60; i++) {
     particles.push({
       x: Math.random() * canvas.width,
@@ -699,6 +700,7 @@ function initBackgroundEffect() {
       r: Math.random() * 3 + 1,
       speed: Math.random() * 1 + 0.3,
       alpha: Math.random() * 0.6 + 0.2,
+      emoji: MIX_EMOJIS[i % MIX_EMOJIS.length],
     });
   }
 
@@ -723,8 +725,8 @@ function initBackgroundEffect() {
           p.alpha += (Math.random() - 0.5) * 0.05;
           p.alpha = Math.max(0.1, Math.min(0.9, p.alpha));
         } else if (effect === 'hearts') {
-          ctx.font = `${p.r * 5}px sans-serif`;
-          ctx.fillText('💕', p.x, p.y);
+          ctx.font = `${Math.max(14, p.r * 5)}px sans-serif`;
+          ctx.fillText(p.emoji || '💕', p.x, p.y);
           p.y -= p.speed * 0.7;
           if (p.y < -20) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
         }
