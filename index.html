@@ -1818,7 +1818,7 @@ body {
 }</style>
 </head>
 <body>
-  <canvas id="bg-canvas" width="1280" height="599"></canvas>
+  <canvas id="bg-canvas" width="640" height="605"></canvas>
 
   <header id="editor-topbar" class="topbar">
     <div class="topbar-brand">
@@ -1940,7 +1940,7 @@ body {
       <div class="calendar-hero">
         <div class="hero-pill" id="hero-date-pill">Diciembre 2026</div>
         <h2 id="hero-title" class="hero-title">24 días con el amor de mi vida</h2>
-        <p id="hero-subtitle" class="hero-subtitle">Para <span id="hero-recipient">Mi Papita Hermosa</span>, con todo el cariño de <span id="hero-sender">Tu novio</span> ❤️</p>
+        <p id="hero-subtitle" class="hero-subtitle">Para <span id="hero-recipient">Mi Papita Hermosa</span>, con todo mi cariño de <span id="hero-sender">Tu novio</span> ❤️</p>
         <p id="editor-hint" class="editor-hint">Haz clic en cualquier día para agregar fotos, videos, audios, canciones de Spotify, cupones o sorpresas.</p>
       </div>
 
@@ -1951,7 +1951,7 @@ body {
   <div id="day-editor-modal" class="modal-overlay hidden">
     <div class="modal-card editor-modal">
       <div class="modal-header">
-        <h3>Editar Día <span id="edit-day-num">18</span> de Diciembre</h3>
+        <h3>Editar Día <span id="edit-day-num">1</span> de Diciembre</h3>
         <button type="button" class="btn-close" id="close-editor-modal">✕</button>
       </div>
 
@@ -1999,7 +1999,7 @@ body {
           <label class="field"><span>Opción incorrecta 2</span><input type="text" id="edit-trivia-a3" placeholder="Opción 3"></label>
         </div>
 
-        <div id="edit-scratch-group" class="field-group">
+        <div id="edit-scratch-group" class="field-group hidden">
           <label class="field"><span>Premio oculto al raspar</span><input type="text" id="edit-scratch-prize" placeholder="¡Un abrazo gigante y un chocolate!"></label>
         </div>
       </div>
@@ -2014,24 +2014,24 @@ body {
   <div id="reveal-modal" class="modal-overlay hidden">
     <div id="reveal-card" class="reveal-card style-parchment">
       <button type="button" class="btn-close reveal-close" id="close-reveal-modal">✕</button>
-      <div class="reveal-day-badge">Día <span id="reveal-day-num">9</span></div>
-      <h3 id="reveal-title" class="reveal-title">Eres tu y no quiero a nadie mas</h3>
+      <div class="reveal-day-badge">Día <span id="reveal-day-num">2</span></div>
+      <h3 id="reveal-title" class="reveal-title">La primer canción que cantamos juntos</h3>
       <div id="reveal-content" class="reveal-content">
       <div class="spotify-box spotify-artwork-box">
           <div class="spotify-artwork">
-            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c0548821d4d5652db4795e56" alt="NADIE MÁS!">
+            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022551fc7fe5cabe6231f72546" alt="El Fin del Mundo">
 
             <div class="spotify-song-title">
-              NADIE MÁS!
+              El Fin del Mundo
             </div>
 
-            <a href="https://open.spotify.com/intl-es/track/0HWyOfh3Q08UreN155KmRZ?si=bc6a1646f4714236" target="_blank" rel="noopener noreferrer" class="btn-spotify">
+            <a href="https://open.spotify.com/intl-es/track/2cQpVtk5MOSLsGQrgMqT9g?si=87e1ebb2854e4164" target="_blank" rel="noopener noreferrer" class="btn-spotify">
               🎧 Escuchar en Spotify
             </a>
           </div>
         </div>
     </div>
-      <p id="reveal-message" class="reveal-message">Quiero que seamos tu y yo mi amor, tu y yo para toda la vida juntos riéndonos, divirtiéndonos, acompañándonos y amándonos lo más que podamos. Te amo mi mujer hermosa 💘</p>
+      <p id="reveal-message" class="reveal-message">Aunque ahora existan tantas canciones que me recuerdan a ti, esta en concreto siempre será una de las mas lindas y especiales entre nosotros ❤️</p>
     </div>
   </div>
 
@@ -2841,6 +2841,28 @@ async function exportStandaloneHTML() {
     })};<\/script>`;
 
     const docClone = document.documentElement.cloneNode(true);
+    // =====================================================
+// MODO REGALO: ocultar el editor ANTES de que cargue
+// =====================================================
+
+const giftBody = docClone.querySelector('body');
+
+if (giftBody) {
+  giftBody.classList.add('gift-mode');
+}
+
+const giftCriticalStyle = document.createElement('style');
+
+giftCriticalStyle.textContent = `
+  body.gift-mode #editor-topbar,
+  body.gift-mode #customizer-panel,
+  body.gift-mode #preview-bar,
+  body.gift-mode #editor-hint {
+    display: none !important;
+  }
+`;
+
+docClone.querySelector('head')?.appendChild(giftCriticalStyle);
     // Remove external css/js links and inline them
     const linkEl = docClone.querySelector('link[href="styles.css"]');
     if (linkEl) {
