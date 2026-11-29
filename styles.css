@@ -960,3 +960,851 @@ body {
     max-height: none;
   }
 }
+
+/* =====================================================
+   SPOTIFY ARTWORK
+   ===================================================== */
+
+.spotify-artwork-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.spotify-artwork {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.spotify-artwork img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.spotify-song-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.spotify-loading {
+  padding: 30px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.spotify-error {
+  text-align: center;
+  padding: 25px;
+}
+
+.spotify-error > div {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.spotify-error p {
+  margin-bottom: 18px;
+}
+/* =========================================================
+   ✨ PERGAMINO ANTIGUO — CARTAS DE REVELACIÓN
+   ========================================================= */
+
+.reveal-card.style-parchment {
+  position: relative;
+
+  /* Textura real del pergamino */
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 248, 225, 0.06) 0%,
+      rgba(120, 65, 20, 0.04) 100%
+    ),
+    url("parchment.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Forma de la carta */
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+
+  padding: 38px 30px 42px;
+
+  overflow-y: auto;
+
+  /* Bordes antiguos */
+  border: 2px solid rgba(112, 65, 24, 0.75);
+
+  border-top: 16px solid #8a5527;
+  border-bottom: 16px solid #8a5527;
+
+  border-radius: 12px;
+
+  /* Color del texto */
+  color: #3b220c;
+
+  /* Tipografía más elegante para carta */
+  font-family: 'Cormorant Garamond', serif;
+
+  /* Sombra exterior + profundidad interior */
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.55),
+    inset 0 0 35px rgba(95, 48, 12, 0.18);
+
+  /* Mantener la animación de pergamino */
+  transform-origin: top center;
+  animation:
+    unrollScroll
+    0.55s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   🟤 EFECTO DE BORDE ENVEJECIDO
+   ========================================================= */
+
+.reveal-card.style-parchment::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      to right,
+      rgba(76, 35, 10, 0.16),
+      transparent 8%,
+      transparent 92%,
+      rgba(76, 35, 10, 0.16)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(76, 35, 10, 0.18),
+      transparent 10%,
+      transparent 90%,
+      rgba(76, 35, 10, 0.18)
+    );
+
+  box-shadow:
+    inset 0 0 45px rgba(76, 35, 10, 0.22);
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   ✨ HACER QUE EL CONTENIDO QUEDE ENCIMA DEL PERGAMINO
+   ========================================================= */
+
+.reveal-card.style-parchment > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   💌 BOTÓN DE CERRAR
+   ========================================================= */
+
+.reveal-card.style-parchment .btn-close {
+  background: rgba(72, 39, 13, 0.15);
+  color: #4a2b12;
+
+  border: 1px solid rgba(90, 50, 15, 0.25);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reveal-card.style-parchment .btn-close:hover {
+  background: rgba(72, 39, 13, 0.28);
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   🏷️ NÚMERO DEL DÍA
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-day-badge {
+  background: rgba(110, 63, 23, 0.82);
+
+  color: #fff4d6;
+
+  border: 1px solid rgba(74, 39, 12, 0.5);
+
+  box-shadow:
+    0 3px 8px rgba(70, 35, 10, 0.22);
+}
+
+
+/* =========================================================
+   💕 TÍTULO
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-title {
+  color: #3b220c;
+
+  text-shadow:
+    0 1px 0 rgba(255, 244, 210, 0.55);
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   🖼️ FOTOS Y VIDEOS
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-content img,
+.reveal-card.style-parchment .reveal-content video {
+  border: 5px solid rgba(86, 48, 16, 0.72);
+
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35);
+
+  background: #e8d0a4;
+}
+
+
+/* =========================================================
+   📝 MENSAJE
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-message {
+  color: #4a2b12;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-size: 1.15rem;
+
+  line-height: 1.75;
+
+  text-shadow:
+    0 1px 0 rgba(255, 245, 220, 0.35);
+}
+
+
+/* =========================================================
+   🎧 SPOTIFY
+   ========================================================= */
+
+.reveal-card.style-parchment .spotify-artwork img {
+  border: 5px solid rgba(86, 48, 16, 0.72);
+
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35);
+}
+
+
+/* =========================================================
+   🎵 BOTÓN SPOTIFY
+   ========================================================= */
+
+.reveal-card.style-parchment .btn-spotify {
+  background: #4f3218;
+
+  color: #fff3d4;
+
+  border: 1px solid rgba(72, 39, 13, 0.55);
+
+  box-shadow:
+    0 5px 12px rgba(55, 27, 8, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.reveal-card.style-parchment .btn-spotify:hover {
+  background: #68421f;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(55, 27, 8, 0.32);
+}
+
+
+/* =========================================================
+   🧻 ANIMACIÓN DE DESENROLLAR
+   ========================================================= */
+
+@keyframes unrollScroll {
+  0% {
+    opacity: 0;
+    transform:
+      scaleY(0.08)
+      translateY(-25px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      scaleY(1)
+      translateY(0);
+  }
+}
+
+/* =========================================================
+   🏺 PERGAMINO — AJUSTE FINAL
+   ========================================================= */
+
+.reveal-card.style-parchment {
+  position: relative;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 248, 225, 0.04) 0%,
+      rgba(120, 65, 20, 0.03) 100%
+    ),
+    url("parchment.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  width: 100%;
+  max-width: 720px;
+
+  /* Puede crecer según el contenido */
+  max-height: 90vh;
+
+  padding: 38px 42px 45px;
+
+  /*
+   * El scroll pertenece a toda la carta.
+   * Así el pergamino sigue siendo el fondo completo.
+   */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  color: #3b220c;
+
+  border: 2px solid rgba(112, 65, 24, 0.75);
+
+  border-top: 16px solid #8a5527;
+  border-bottom: 16px solid #8a5527;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.55),
+    inset 0 0 35px rgba(95, 48, 12, 0.16);
+
+  font-family: 'Cormorant Garamond', serif;
+
+  transform-origin: top center;
+
+  animation:
+    unrollScroll
+    0.55s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   🧻 BORDE ENVEJECIDO
+   ========================================================= */
+
+.reveal-card.style-parchment::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      to right,
+      rgba(76, 35, 10, 0.10),
+      transparent 8%,
+      transparent 92%,
+      rgba(76, 35, 10, 0.10)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(76, 35, 10, 0.12),
+      transparent 10%,
+      transparent 90%,
+      rgba(76, 35, 10, 0.12)
+    );
+
+  box-shadow:
+    inset 0 0 45px rgba(76, 35, 10, 0.18);
+
+  z-index: 0;
+}
+
+
+/* =========================================================
+   📜 TODO EL CONTENIDO SOBRE EL PERGAMINO
+   ========================================================= */
+
+.reveal-card.style-parchment > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   ❌ BOTÓN CERRAR
+   ========================================================= */
+
+.reveal-card.style-parchment .btn-close {
+  background: rgba(72, 39, 13, 0.14);
+  color: #4a2b12;
+
+  border: 1px solid rgba(90, 50, 15, 0.22);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reveal-card.style-parchment .btn-close:hover {
+  background: rgba(72, 39, 13, 0.28);
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   🏷️ DÍA
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-day-badge {
+  background: rgba(110, 63, 23, 0.82);
+
+  color: #fff4d6;
+
+  border: 1px solid rgba(74, 39, 12, 0.5);
+
+  box-shadow:
+    0 3px 8px rgba(70, 35, 10, 0.22);
+}
+
+
+/* =========================================================
+   💕 TÍTULO
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-title {
+  color: #3b220c;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-weight: 600;
+
+  text-shadow:
+    0 1px 0 rgba(255, 244, 210, 0.55);
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   🖼️ CONTENIDO
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-content {
+  /*
+   * MUY IMPORTANTE:
+   * no ponemos ningún fondo aquí.
+   * La textura del pergamino debe verse directamente.
+   */
+  background: transparent !important;
+
+  margin: 18px 0 24px;
+
+  padding: 0;
+
+  border: none;
+
+  box-shadow: none;
+
+  max-height: none;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   🖼️ FOTOS / VIDEOS
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-content img,
+.reveal-card.style-parchment .reveal-content video {
+  display: block;
+
+  max-width: 100%;
+  max-height: 360px;
+
+  margin: 0 auto;
+
+  border: 5px solid rgba(86, 48, 16, 0.72);
+
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35);
+}
+
+
+/* =========================================================
+   📝 MENSAJE
+   ========================================================= */
+
+.reveal-card.style-parchment .reveal-message {
+  /*
+   * Quitamos completamente la caja translúcida.
+   */
+  background: transparent !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+  padding: 0 !important;
+
+  margin: 20px 0 5px;
+
+  color: #4a2b12;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-size: 1.18rem;
+
+  line-height: 1.8;
+
+  text-align: center;
+
+  white-space: pre-wrap;
+
+  /*
+   * El texto puede crecer todo lo necesario.
+   */
+  max-height: none;
+
+  overflow: visible;
+
+  text-shadow:
+    0 1px 0 rgba(255, 245, 220, 0.35);
+}
+
+
+/* =========================================================
+   🎧 SPOTIFY
+   ========================================================= */
+
+.reveal-card.style-parchment .spotify-artwork img {
+  border: 5px solid rgba(86, 48, 16, 0.72);
+
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35);
+}
+
+
+/* =========================================================
+   🎵 BOTÓN SPOTIFY
+   ========================================================= */
+
+.reveal-card.style-parchment .btn-spotify {
+  background: #4f3218;
+
+  color: #fff3d4;
+
+  border: 1px solid rgba(72, 39, 13, 0.55);
+
+  box-shadow:
+    0 5px 12px rgba(55, 27, 8, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.reveal-card.style-parchment .btn-spotify:hover {
+  background: #68421f;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(55, 27, 8, 0.32);
+}
+
+
+/* =========================================================
+   📜 ANIMACIÓN
+   ========================================================= */
+
+@keyframes unrollScroll {
+  0% {
+    opacity: 0;
+
+    transform:
+      scaleY(0.08)
+      translateY(-25px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      scaleY(1)
+      translateY(0);
+  }
+}
+
+
+/* =========================================================
+   📱 MÓVIL
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .reveal-card.style-parchment {
+    max-width: calc(100vw - 24px);
+
+    padding:
+      30px 20px 36px;
+
+    border-top-width: 13px;
+    border-bottom-width: 13px;
+  }
+
+  .reveal-card.style-parchment .reveal-title {
+    font-size: 1.45rem;
+  }
+
+  .reveal-card.style-parchment .reveal-message {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}
+
+/* =========================================================
+   FIX DEFINITIVO — ELIMINAR RECTÁNGULO DEL MENSAJE
+   ========================================================= */
+
+/* El contenido debe ser completamente transparente */
+#reveal-content,
+.reveal-content,
+#reveal-message,
+.reveal-message {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  opacity: 1 !important;
+
+  padding: 0 !important;
+}
+
+
+/* El mensaje no debe tener ninguna caja */
+#reveal-message,
+.reveal-message {
+  display: block !important;
+
+  margin-top: 20px !important;
+  margin-bottom: 5px !important;
+
+  color: #4a2b12 !important;
+
+  font-family: 'Cormorant Garamond', serif !important;
+
+  font-size: 1.18rem !important;
+  line-height: 1.8 !important;
+
+  text-align: center !important;
+
+  white-space: pre-wrap !important;
+
+  max-height: none !important;
+  overflow: visible !important;
+
+  border-radius: 0 !important;
+}
+
+
+/* El área donde aparece la foto tampoco debe tener caja */
+#reveal-content {
+  margin: 18px 0 24px !important;
+}
+
+
+/* Las imágenes sí conservan su propio marco */
+#reveal-content img,
+#reveal-content video {
+  background: transparent !important;
+
+  border: 5px solid rgba(86, 48, 16, 0.72) !important;
+
+  border-radius: 6px !important;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35) !important;
+}
+
+
+/* =========================================================
+   EL PERGAMINO ES EL ÚNICO FONDO DE LA CARTA
+   ========================================================= */
+
+#reveal-card.style-parchment {
+  background-image:
+    url("parchment.jpg") !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  background-color: transparent !important;
+
+  color: #3b220c !important;
+
+  border: 2px solid rgba(112, 65, 24, 0.75) !important;
+  border-top: 16px solid #8a5527 !important;
+  border-bottom: 16px solid #8a5527 !important;
+
+  border-radius: 12px !important;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.55),
+    inset 0 0 35px rgba(95, 48, 12, 0.16) !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+
+/* =========================================================
+   ELIMINAR CUALQUIER CAPA EXTRA DEL PERGAMINO
+   ========================================================= */
+
+#reveal-card.style-parchment::before,
+#reveal-card.style-parchment::after {
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* =========================================================
+   TODO EL CONTENIDO SOBRE EL PERGAMINO
+   ========================================================= */
+
+#reveal-card.style-parchment > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+#reveal-card.style-parchment .reveal-title {
+  color: #3b220c !important;
+
+  font-family: 'Cormorant Garamond', serif !important;
+
+  text-shadow:
+    0 1px 0 rgba(255, 244, 210, 0.55);
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   BADGE DEL DÍA
+   ========================================================= */
+
+#reveal-card.style-parchment .reveal-day-badge {
+  background: rgba(110, 63, 23, 0.82) !important;
+
+  color: #fff4d6 !important;
+
+  border: 1px solid rgba(74, 39, 12, 0.5) !important;
+
+  box-shadow:
+    0 3px 8px rgba(70, 35, 10, 0.22) !important;
+}
+
+
+/* =========================================================
+   BOTÓN CERRAR
+   ========================================================= */
+
+#reveal-card.style-parchment .btn-close {
+  background: rgba(72, 39, 13, 0.14) !important;
+
+  color: #4a2b12 !important;
+
+  border: 1px solid rgba(90, 50, 15, 0.22) !important;
+}
+
+
+/* =========================================================
+   SPOTIFY
+   ========================================================= */
+
+#reveal-card.style-parchment .spotify-artwork {
+  background: transparent !important;
+}
+
+#reveal-card.style-parchment .spotify-artwork img {
+  border: 5px solid rgba(86, 48, 16, 0.72) !important;
+
+  border-radius: 6px !important;
+
+  box-shadow:
+    0 10px 25px rgba(55, 27, 8, 0.35) !important;
+}

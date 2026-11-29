@@ -57,6 +57,99 @@ let currentMode = IS_EXPORTED_GIFT ? 'gift' : 'editor';
 let editingDay = null;
 let tempMediaData = '';
 
+// =====================================================
+// IMPORTAR CALENDARIO DESDE UN HTML EXPORTADO
+// =====================================================
+
+function importCalendarFromHTML() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.html,text/html';
+
+  input.addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+      showToast('📂 Leyendo calendario...');
+
+      const html = await file.text();
+
+      // Buscar el objeto window.EXPORTED_CALENDAR_DATA
+      const match = html.match(
+        /window\.EXPORTED_CALENDAR_DATA\s*=\s*(\{[\s\S]*?\});/
+      );
+
+      if (!match) {
+        alert(
+          '❌ No encontré los datos del calendario dentro de este HTML.\n\n' +
+          'Asegúrate de seleccionar el index.html que exportaste con los 24 días.'
+        );
+        return;
+      }
+
+      let importedData;
+
+      try {
+        importedData = JSON.parse(match[1]);
+      } catch (parseError) {
+        console.error('Error al interpretar los datos:', parseError);
+        alert(
+          '❌ Encontré los datos, pero no pude interpretarlos correctamente.'
+        );
+        return;
+      }
+
+      if (
+        !importedData ||
+        !importedData.config ||
+        !importedData.days
+      ) {
+        alert('❌ El archivo no contiene un calendario válido.');
+        return;
+      }
+
+      const numberOfDays = Object.keys(importedData.days).length;
+
+      const confirmed = confirm(
+        `📥 Calendario encontrado.\n\n` +
+        `Se encontraron ${numberOfDays} días.\n\n` +
+        `Esto reemplazará los datos actuales del editor por los del archivo seleccionado.\n\n` +
+        `¿Quieres continuar?`
+      );
+
+      if (!confirmed) return;
+
+      state = {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...importedData,
+        openedDays: [],
+        redeemedCoupons: [],
+      };
+
+      saveState();
+
+      renderGrid();
+      applyCustomization();
+
+      showToast(
+        `✅ Calendario importado: ${numberOfDays} días recuperados`
+      );
+
+    } catch (error) {
+      console.error('Error importando calendario:', error);
+
+      alert(
+        '❌ Ocurrió un error al importar el calendario.\n\n' +
+        error.message
+      );
+    }
+  });
+
+  input.click();
+}
+
 function loadState() {
   if (IS_EXPORTED_GIFT) {
     const savedProgress = JSON.parse(localStorage.getItem('advent_gift_progress') || '{}');
@@ -124,7 +217,13 @@ function init() {
   initBackgroundEffect();
 }
 
-function bindEditorControls() {
+function bindEditorControls() {  
+  const btnImport = document.getElementById('btn-import-html');
+
+  if (btnImport) {
+    btnImport.addEventListener('click', importCalendarFromHTML);
+  }
+
   // Mode switching
   document.getElementById('btn-mode-editor').addEventListener('click', () => setMode('editor'));
   document.getElementById('btn-mode-preview').addEventListener('click', () => setMode('preview'));
@@ -492,17 +591,77 @@ function openRevealModal(day) {
     content.innerHTML = `<audio src="${src}" controls autoplay></audio>`;
   } else if (data.type === 'spotify' && data.spotifyUrl) {
     const rawUrl = data.spotifyUrl.trim();
-    const embedUrl = rawUrl.includes('open.spotify.com/')
-      ? rawUrl.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0]
-      : '';
+
     content.innerHTML = `
-      <div class="spotify-box">
-        ${embedUrl ? `<iframe class="spotify-embed" src="${embedUrl}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ''}
+      <div class="spotify-box spotify-artwork-box">
+        <div class="spotify-loading">
+          🎵 Cargando la canción...
+        </div>
+
         <a href="${rawUrl}" target="_blank" rel="noopener noreferrer" class="btn-spotify">
           🎧 Escuchar en Spotify
         </a>
       </div>
     `;
+
+    const artworkBox = content.querySelector('.spotify-artwork-box');
+
+    fetch(
+      `https://open.spotify.com/oembed?url=${encodeURIComponent(rawUrl)}`
+    )
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Spotify no pudo encontrar la canción.');
+        }
+
+        return response.json();
+      })
+      .then(song => {
+        artworkBox.innerHTML = `
+          <div class="spotify-artwork">
+            ${
+              song.thumbnail_url
+                ? `<img
+                    src="${song.thumbnail_url}"
+                    alt="${song.title || 'Canción de Spotify'}"
+                  />`
+                : ''
+            }
+
+            <div class="spotify-song-title">
+              ${song.title || 'Canción de Spotify'}
+            </div>
+
+            <a
+              href="${rawUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-spotify"
+            >
+              🎧 Escuchar en Spotify
+            </a>
+          </div>
+        `;
+      })
+      .catch(error => {
+        console.error('Error obteniendo portada de Spotify:', error);
+
+        artworkBox.innerHTML = `
+          <div class="spotify-error">
+            <div>🎵</div>
+            <p>No pude cargar la portada de esta canción.</p>
+
+            <a
+              href="${rawUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-spotify"
+            >
+              🎧 Abrir en Spotify
+            </a>
+          </div>
+        `;
+      });
   } else if (data.type === 'coupon') {
     const isRedeemed = state.redeemedCoupons.includes(day);
     content.innerHTML = `
