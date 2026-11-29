@@ -803,6 +803,28 @@ async function exportStandaloneHTML() {
     })};<\/script>`;
 
     const docClone = document.documentElement.cloneNode(true);
+    // =====================================================
+// MODO REGALO: ocultar el editor ANTES de que cargue
+// =====================================================
+
+const giftBody = docClone.querySelector('body');
+
+if (giftBody) {
+  giftBody.classList.add('gift-mode');
+}
+
+const giftCriticalStyle = document.createElement('style');
+
+giftCriticalStyle.textContent = `
+  body.gift-mode #editor-topbar,
+  body.gift-mode #customizer-panel,
+  body.gift-mode #preview-bar,
+  body.gift-mode #editor-hint {
+    display: none !important;
+  }
+`;
+
+docClone.querySelector('head')?.appendChild(giftCriticalStyle);
     // Remove external css/js links and inline them
     const linkEl = docClone.querySelector('link[href="styles.css"]');
     if (linkEl) {
