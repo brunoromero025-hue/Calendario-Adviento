@@ -203,10 +203,12 @@ const elGrid = document.getElementById('calendar-grid');
 // Initialize
 function init() {
   if (IS_EXPORTED_GIFT) {
+    document.body.classList.add('is-gift-mode');
     elTopbar.classList.add('hidden');
     elCustomizer.classList.add('hidden');
     elPreviewBar.classList.add('hidden');
     elEditorHint.classList.add('hidden');
+    setupEntranceDoor();
   } else {
     bindEditorControls();
   }
@@ -215,6 +217,25 @@ function init() {
   applyCustomization();
   renderGrid();
   initBackgroundEffect();
+}
+
+function setupEntranceDoor() {
+  const overlay = document.getElementById('entrance-overlay');
+  const frame = document.getElementById('entrance-door-frame');
+  const btn = document.getElementById('btn-enter-door');
+  if (!overlay || !frame || !btn) return;
+  overlay.classList.remove('hidden');
+
+  const openDoor = () => {
+    frame.classList.add('swinging');
+    setTimeout(() => {
+      overlay.classList.add('opened');
+      setTimeout(() => overlay.classList.add('hidden'), 700);
+    }, 450);
+  };
+
+  frame.addEventListener('click', openDoor);
+  btn.addEventListener('click', openDoor);
 }
 
 function bindEditorControls() {  
